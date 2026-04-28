@@ -1,0 +1,62 @@
+body {
+    margin: 0;
+    background: #050505;
+    color: #00ffcc;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#game-ui {
+    width: 800px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(0, 255, 204, 0.07);
+    border-bottom: 2px solid #00ffcc;
+    box-sizing: border-box;
+}
+
+.stats {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+.stats span {
+    white-space: nowrap;
+}
+
+#lives-display {
+    color: #ff3366;
+    font-size: 1.1em;
+    letter-spacing: 2px;
+}
+
+#shop button {
+    background: transparent;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    cursor: pointer;
+    padding: 5px 10px;
+    margin-left: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8em;
+    transition: 0.2s;
+}
+
+#shop button:hover {
+    background: #00ffcc;
+    color: #000;
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+}
+
+canvas {
+    background: radial-gradient(circle, #1a1a2e 0%, #050505 100%);
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+    display: block;
+}

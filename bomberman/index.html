@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="scanlines"></div>
+
+    <div id="main-wrapper">
+        <header id="game-header">
+            <div class="header-title">💣 Booom</div>
+            <div class="header-stats">
+                <span class="stat-badge">LVL <span id="level-display">1</span></span>
+                <span class="stat-badge gold-badge">💰 <span id="money">0</span></span>
+                <span class="stat-badge red-badge">❤️ <span id="lives">3</span></span>
+                <span class="stat-badge blue-badge">🛡️ <span id="shields">0</span></span>
+            </div>
+        </header>
+
+        <div id="game-container">
+            <canvas id="gameCanvas"></canvas>
+
+            <aside id="ui-panel">
+                <section class="panel-section">
+                    <h3 class="section-title">★ STATS</h3>
+                    <div class="stat-row"><span>Bombas</span><span id="active-bombs-val">0/1</span></div>
+                    <div class="stat-row"><span>Potencia</span><span id="power-val">1</span></div>
+                    <div class="stat-row"><span>Velocidad</span><span id="speed-val">1</span></div>
+                    <div class="stat-row"><span>Escudos</span><span id="shields-val">0</span></div>
+                </section>
+
+                <section class="panel-section">
+                    <h3 class="section-title">🛒 TIENDA</h3>
+
+                    <div class="shop-category">MEJORAS</div>
+                    <button class="upgrade-btn" onclick="buyUpgrade('count')">
+                        <span class="btn-icon">💣</span>
+                        <span class="btn-label">+ Bombas</span>
+                        <span class="btn-cost">$50</span>
+                    </button>
+                    <button class="upgrade-btn" onclick="buyUpgrade('power')">
+                        <span class="btn-icon">💥</span>
+                        <span class="btn-label">+ Potencia</span>
+                        <span class="btn-cost">$75</span>
+                    </button>
+                    <button class="upgrade-btn" onclick="buyUpgrade('speed')">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-label">+ Velocidad</span>
+                        <span class="btn-cost">$60</span>
+                    </button>
+
+                    <div class="shop-category top-gap">CONSUMIBLES</div>
+                    <button class="upgrade-btn life-btn" onclick="buyUpgrade('life')">
+                        <span class="btn-icon">❤️</span>
+                        <span class="btn-label">+ Vida</span>
+                        <span class="btn-cost">$100</span>
+                    </button>
+                    <button class="upgrade-btn shield-btn" onclick="buyUpgrade('shield')">
+                        <span class="btn-icon">🛡️</span>
+                        <span class="btn-label">+ Escudo</span>
+                        <span class="btn-cost">$80</span>
+                    </button>
+                </section>
+
+                <section class="panel-section">
+                    <h3 class="section-title">💾 PARTIDA</h3>
+                    <button class="action-btn save-btn"    onclick="saveGame()">💾 Guardar</button>
+                    <button class="action-btn load-btn"    onclick="loadGame()">📂 Cargar</button>
+                    <button class="action-btn restart-btn" onclick="restartGame()">🔄 Reiniciar</button>
+                </section>
+
+                <section class="panel-section controls-section">
+                    <h3 class="section-title">🎮 CONTROLES</h3>
+                    <div class="controls-grid">
+                        <div></div><div class="key">W/↑</div><div></div>
+                        <div class="key">A/←</div><div class="key">S/↓</div><div class="key">D/→</div>
+                    </div>
+                    <div class="key-row"><div class="key space-key">ESPACIO = Bomba</div></div>
+                </section>
+            </aside>
+        </div>
+    </div>
+
+    <div id="overlay" class="hidden">
+        <div id="overlay-content">
+            <div id="overlay-title"></div>
+            <div id="overlay-subtitle"></div>
+            <button id="overlay-btn" onclick="overlayAction()"></button>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <!-- Letreros BOOOM flotantes (se inyectan desde JS) -->
+    <div id="boom-container"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>

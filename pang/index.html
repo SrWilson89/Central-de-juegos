@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pang - Buster Bros Clone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <div id="hud-panel">
+            <h3>💎 HUD</h3>
+            <div class="stat">Vidas: <span id="livesDisplay">3</span> ❤️</div>
+            <div class="stat">Dinero: <span id="moneyDisplay">0</span> 💰</div>
+            <div class="stat">Nivel: <span id="levelDisplay">1</span></div>
+            
+            <div id="activeAbilityInfo" class="stat" style="display: none;">
+                Activa: <span id="activeAbilityName"></span>
+                <span id="activeAbilityTime" class="ability-timer"></span>
+            </div>
+
+            <div class="store-group">
+                <div class="store-item">
+                    <strong>🔫 Disparo Doble</strong>
+                    <button id="buyDoubleBtn">Comprar (<span id="doublePrice">50</span>)</button>
+                </div>
+                <div class="store-item">
+                    <strong>🔫 Disparo Triple</strong>
+                    <button id="buyTripleBtn">Comprar (<span id="triplePrice">80</span>)</button>
+                </div>
+                <div class="store-item">
+                    <strong>🪝 Gancho Fijo</strong>
+                    <button id="buyHookBtn">Comprar (<span id="hookPrice">120</span>)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operation C - Web Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-block">
+        <span class="hud-label">SALUD</span>
+        <div class="bar-track"><div class="bar-fill" id="hp-bar" style="width:100%"></div></div>
+        <span class="hud-value" id="hp-val">100</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">ARMADURA</span>
+        <div class="bar-track"><div class="bar-fill" id="armor-bar" style="width:0%"></div></div>
+        <span class="hud-value" id="armor-val">0</span>
+      </div>
+      <div class="hud-block hud-block--center">
+        <span class="hud-label">NIVEL</span>
+        <span class="hud-value" id="level-val">01</span>
+      </div>
+      <div class="hud-block hud-block--center">
+        <span class="hud-label">ARMA</span>
+        <span class="hud-value" id="weapon-val">PISTOLA</span>
+      </div>
+      <div class="hud-block hud-block--right">
+        <span class="hud-label">MUNICIÓN</span>
+        <span class="hud-value" id="ammo-val">∞</span>
+      </div>
+      <div class="hud-block hud-block--right">
+        <span class="hud-label">DINERO</span>
+        <span class="hud-value" id="kills-val">$0</span>
+      </div>
+    </div>
+
+    <!-- Canvas + Tienda -->
+    <div class="canvas-container">
+      <canvas id="gameCanvas" width="800" height="380"></canvas>
+      <div id="shop-overlay">
+        <div class="shop-panel">
+          <div class="shop-title">TIENDA DE SUMINISTROS</div>
+          <div class="shop-subtitle">GASTA TU DINERO PARA MEJORAR</div>
+          <div class="shop-stats">
+            <span>SALUD: <span id="shop-hp">100</span></span>
+            <span>ARMADURA: <span id="shop-armor">0</span></span>
+            <span>ARMA: <span id="shop-weapon">PISTOLA</span></span>
+          </div>
+          <div class="shop-grid" id="shop-grid"></div>
+          <div class="shop-footer">
+            <span class="shop-budget">DINERO DISPONIBLE: <span id="shop-kills">$0</span></span>
+            <button id="btn-continue">CONTINUAR ▶</button>
+          </div>
+          <div id="shop-notif"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de mensajes -->
+    <div id="msg-bar">
+      <span class="msg-key"><kbd>←→</kbd> MOVER</span>
+      <span class="msg-key"><kbd>↑</kbd> / <kbd>X</kbd> SALTAR</span>
+      <span class="msg-key"><kbd>Z</kbd> / <kbd>ESPACIO</kbd> DISPARAR</span>
+      <span class="msg-key"><kbd>🖱️ RUEDA</kbd> / <kbd>1-4</kbd> ARMA</span>
+      <span class="msg-key"><kbd>R</kbd> REINICIAR</span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

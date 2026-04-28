@@ -1,0 +1,58 @@
+
+{
+  "roadWidth": 2200,
+  "segmentLength": 200,
+  "totalSegments": 500,
+  "segments": [
+    {
+      "curve": 0.0,
+      "height": 0.0,
+      "color": "#3a3a3a"
+    },
+    {
+      "curve": 0.0,
+      "height": 0.0,
+      "color": "#444444"
+    },
+    {
+      "curve": 0.0,
+      "height": 0.0,
+      "color": "#3e3e3e"
+    },
+    {
+      "curve": 0.005,
+      "height": 0.0,
+      "color": "#484848"
+    },
+    {
+      "curve": 0.25,
+      "height": 0.0,
+      "color": "#3c3c3c"
+    },
+    {
+      "curve": 0.41,
+      "height": 0.04,
+      "color": "#424242"
+    },
+    {
+      "curve": 0.52,
+      "height": 0.08,
+      "color": "#3a3a3a"
+    },
+    {
+      "curve": 0.67,
+      "height": 0.12,
+      "color": "#464646"
+    },
+    {
+      "curve": 0.73,
+      "height": 0.16,
+      "color": "#3a3a3a"
+    },
+    {
+      "curve": 0.58,
+      "height": 0.2,
+      "color": "#444444"
+    }
+  ]
+}

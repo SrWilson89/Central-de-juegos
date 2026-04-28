@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --bg-dark:    #0a0a0f;
+    --bg-panel:   #111118;
+    --bg-section: #1a1a28;
+    --accent:     #f7c948;
+    --accent2:    #ff4d4d;
+    --accent3:    #4dffb4;
+    --accent4:    #7ca6ff;
+    --text:       #e8e8f0;
+    --text-dim:   #7070a0;
+    --border:     #2a2a44;
+    --pixel: 'Press Start 2P', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: var(--pixel);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%,   rgba(247,201,72,0.06)  0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 100%,  rgba(77,255,180,0.04)  0%, transparent 60%);
+}
+
+/* ── CRT SCANLINES ── */
+#scanlines {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 1000;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent, transparent 2px,
+        rgba(0,0,0,0.15) 2px, rgba(0,0,0,0.15) 4px
+    );
+}
+
+/* ── LAYOUT ── */
+#main-wrapper {
+    width: 50vw;
+    display: flex;
+        flex-direction:
+        column; position:
+        relative; z-index: 1;
+}
+
+#game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-bottom: none;
+    padding: 10px 20px;
+    border-radius: 4px 4px 0 0;
+}
+
+.header-title {
+    font-size: 14px; color: var(--accent);
+    text-shadow: 0 0 10px rgba(247,201,72,0.5), 2px 2px 0 rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+}
+
+.header-stats { display: flex; gap: 10px; align-items: center; }
+
+.stat-badge {
+    font-size: 9px;
+    background: var(--bg-section);
+    border: 2px solid var(--border);
+    padding: 4px 8px; border-radius: 2px;
+    color: var(--accent);
+}
+.gold-badge { color: var(--accent); }
+.red-badge  { color: var(--accent2); border-color: rgba(255,77,77,0.35); }
+.blue-badge { color: var(--accent4); border-color: rgba(124,166,255,0.35); }
+
+/* ── CANVAS AREA ── */
+#game-container {
+    display: flex;
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: 0 0 4px 4px;
+}
+
+#gameCanvas {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border-right: 2px solid var(--border);
+}
+
+/* ── SIDE PANEL ── */
+#ui-panel {
+    width: 220px;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+}
+
+.panel-section {
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--border);
+}
+.controls-section { border-bottom: none; }
+
+.section-title {
+    font-size: 8px; color: var(--accent3);
+    letter-spacing: 1px; margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.stat-row {
+    display: flex; justify-content: space-between;
+    font-size: 7px; color: var(--text-dim);
+    margin-bottom: 6px; line-height: 1.6;
+}
+.stat-row span:last-child { color: var(--accent); font-size: 8px; }
+
+/* ── SHOP CATEGORY LABEL ── */
+.shop-category {
+    font-size: 6px; color: var(--text-dim);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 6px;
+}
+.top-gap { margin-top: 8px; }
+
+/* ── UPGRADE BUTTONS ── */
+.upgrade-btn {
+    width: 100%;
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg-section);
+    border: 2px solid var(--border);
+    color: var(--text);
+    font-family: var(--pixel); font-size: 7px;
+    padding: 7px 10px;
+    cursor: pointer; margin-bottom: 5px;
+    border-radius: 2px;
+    transition: border-color 0.1s, background 0.1s, transform 0.08s;
+    position: relative; overflow: hidden;
+}
+.upgrade-btn::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent);
+    transform: scaleY(0); transition: transform 0.15s;
+}
+.upgrade-btn:hover {
+    border-color: var(--accent); color: var(--accent);
+    background: rgba(247,201,72,0.08);
+    transform: translateX(2px);
+}
+.upgrade-btn:hover::before { transform: scaleY(1); }
+.upgrade-btn:active { transform: scale(0.97); }
+
+/* vida */
+.life-btn:hover   { border-color: var(--accent2); color: var(--accent2); background: rgba(255,77,77,0.1); }
+.life-btn::before { background: var(--accent2); }
+/* escudo */
+.shield-btn:hover   { border-color: var(--accent4); color: var(--accent4); background: rgba(124,166,255,0.1); }
+.shield-btn::before { background: var(--accent4); }
+
+.btn-icon  { font-size: 10px; flex-shrink: 0; }
+.btn-label { flex: 1; text-align: left; }
+.btn-cost  { color: var(--accent); font-size: 7px; }
+
+/* ── ACTION BUTTONS ── */
+.action-btn {
+    width: 100%;
+    background: var(--bg-section);
+    border: 2px solid var(--border);
+    color: var(--text); font-family: var(--pixel); font-size: 7px;
+    padding: 7px 10px; cursor: pointer;
+    margin-bottom: 6px; border-radius: 2px;
+    text-align: left; transition: all 0.1s;
+}
+.save-btn:hover    { border-color: var(--accent3); color: var(--accent3); background: rgba(77,255,180,0.07); }
+.load-btn:hover    { border-color: var(--accent4); color: var(--accent4); background: rgba(124,166,255,0.07); }
+.restart-btn:hover { border-color: var(--accent2); color: var(--accent2); background: rgba(255,77,77,0.07); }
+
+/* ── CONTROLS ── */
+.controls-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 4px; margin-bottom: 6px; width: fit-content;
+}
+.key {
+    background: var(--bg-dark);
+    border: 2px solid var(--border); border-radius: 2px;
+    font-size: 6px; color: var(--text-dim);
+    text-align: center; padding: 4px 2px; min-width: 28px;
+}
+.key-row { margin-top: 4px; }
+.space-key {
+    min-width: 100%; padding: 5px 4px;
+    color: var(--accent); font-size: 6px;
+    width: 100%; text-align: center;
+}
+
+/* ── OVERLAY ── */
+#overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.88);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 500; backdrop-filter: blur(4px);
+}
+#overlay.hidden { display: none; }
+
+#overlay-content {
+    background: var(--bg-panel);
+    border: 3px solid var(--accent);
+    padding: 40px; text-align: center; border-radius: 4px;
+    box-shadow: 0 0 40px rgba(247,201,72,0.3), inset 0 0 40px rgba(0,0,0,0.5);
+    animation: overlayPop 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+@keyframes overlayPop {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+#overlay-title {
+    font-size: 20px; color: var(--accent);
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(247,201,72,0.6);
+}
+#overlay-subtitle {
+    font-size: 9px; color: var(--text-dim);
+    margin-bottom: 28px; line-height: 2;
+    white-space: pre-line;
+}
+#overlay-btn {
+    background: var(--accent); border: none;
+    color: #000; font-family: var(--pixel); font-size: 10px;
+    padding: 12px 28px; cursor: pointer; border-radius: 2px;
+    transition: all 0.1s; box-shadow: 0 4px 0 #a07c00;
+}
+#overlay-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 #a07c00; }
+#overlay-btn:active { transform: translateY(2px);  box-shadow: 0 2px 0 #a07c00; }
+
+/* ── TOAST ── */
+#toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-panel);
+    border: 2px solid var(--accent3); color: var(--accent3);
+    font-size: 8px; padding: 10px 20px; border-radius: 2px;
+    z-index: 600; transition: opacity 0.4s;
+    box-shadow: 0 0 20px rgba(77,255,180,0.3);
+}
+#toast.hidden { opacity: 0; pointer-events: none; }
+
+/* ── BOOM LABELS ── */
+#boom-container {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 400;
+    overflow: hidden;
+}
+
+.boom-label {
+    position: absolute;
+    font-family: var(--pixel);
+    font-weight: 900;
+    pointer-events: none;
+    white-space: nowrap;
+    animation: boomAnim 1.1s cubic-bezier(0.22,0.61,0.36,1) forwards;
+    text-shadow:
+        3px 3px 0 #000,
+       -3px 3px 0 #000,
+        3px -3px 0 #000,
+       -3px -3px 0 #000,
+        0 0 20px rgba(255,150,0,0.9);
+}
+
+@keyframes boomAnim {
+    0%   { transform: scale(0.2) rotate(-8deg); opacity: 1; }
+    15%  { transform: scale(1.4) rotate(4deg);  opacity: 1; }
+    35%  { transform: scale(1.1) rotate(-2deg); opacity: 1; }
+    60%  { transform: scale(1.2) rotate(1deg);  opacity: 1; }
+    100% { transform: scale(0.8) rotate(-3deg) translateY(-60px); opacity: 0; }
+}
+
+/* Shield glow en el jugador (clase CSS añadida desde JS al canvas padre) */
+.shield-active-glow {
+    filter: drop-shadow(0 0 8px #7ca6ff) drop-shadow(0 0 4px #fff);
+}

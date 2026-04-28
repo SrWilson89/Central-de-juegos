@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Space Invaders - Senior Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-ui">
+        <div class="stats">
+            <span>SCORE: <b id="score">0</b></span>
+            <span>GOLD: <b id="gold">0</b></span>
+            <span>LVL: <b id="level">1</b> <span id="level-label" style="color:#ffd700;font-size:0.8em;">ROOKIE</span></span>
+            <span id="lives-display">♥ <b id="lives">♥♥♥</b></span>
+        </div>
+        <div id="shop">
+            <button onclick="game.buyUpgrade('double')">Double (50g)</button>
+            <button onclick="game.buyUpgrade('triple')">Triple (150g)</button>
+            <button onclick="game.buyUpgrade('missile')">Homing (300g)</button>
+            <button onclick="game.buyUpgrade('beam')">Mega Beam (500g)</button>
+        </div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <script src="game.js"></script>
+</body>
+</html>

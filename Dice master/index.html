@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Dice Evolution RPG - Edición Legendaria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-container">
+    <aside class="side-panel">
+        <section class="player-stats panel">
+            <h2>⚔️ AVENTURERO</h2>
+            <div class="stat">
+                <span class="stat-label">❤️ HP</span>
+                <span id="hp-txt">100/100</span>
+                <div class="bar"><div id="hp-fill"></div></div>
+            </div>
+            <div class="stat">
+                <span class="stat-label">🛡️ Escudo</span>
+                <span id="shield-txt">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">⭐ Nivel</span>
+                <span id="level-txt">1</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">💰 Oro</span>
+                <span id="gold-txt">0</span>
+            </div>
+        </section>
+
+        <section class="backpack-section panel">
+            <h3>🎒 MOCHILA <span id="bag-count">0</span>/<span id="bag-max">20</span></h3>
+            <div class="bag-filter">
+                <button class="btn-small active" data-filter="all">Todos</button>
+                <button class="btn-small" data-filter="d2">d2</button>
+                <button class="btn-small" data-filter="d4">d4</button>
+                <button class="btn-small" data-filter="d6">d6</button>
+                <button class="btn-small" data-filter="d8+">d8+</button>
+            </div>
+            <div id="backpack" class="grid-small"></div>
+        </section>
+
+        <section class="controls panel">
+            <h3>🛠️ MEJORAS</h3>
+            <button class="btn" id="unlock-btn" onclick="game.unlockSlot()">
+                🔓 Desbloquear Hueco (<span id="unlock-cost">10</span> 💰)
+            </button>
+            <button class="btn" id="auto-btn" onclick="game.activateAuto()">
+                🤖 Auto-Evolución (<span id="auto-cost">10</span> 💰)
+            </button>
+            <button class="btn secondary" id="buy-die-btn" onclick="game.buyRandomDie()">
+                🎲 Comprar Dado (5 💰)
+            </button>
+            <button class="btn secondary" id="save-btn" onclick="game.saveGame()">
+                💾 Guardar
+            </button>
+            <button class="btn danger" id="reset-btn" onclick="game.resetGame()">
+                🔄 Nueva Partida
+            </button>
+        </section>
+    </aside>
+
+    <main class="main-content">
+        <header class="panel combat-area">
+            <div id="enemy-view" style="display:none;">
+                <div class="enemy-info">
+                    <h2 id="enemy-name">🦇 Enemigo</h2>
+                    <div class="enemy-hp-bar">
+                        <div class="bar"><div id="enemy-hp-fill"></div></div>
+                        <span id="enemy-hp-txt">HP: 0/0</span>
+                    </div>
+                    <p class="enemy-atk">⚡ DAÑO: <span id="enemy-atk-txt">0</span></p>
+                </div>
+                <div id="combat-die-val" class="dice-display">
+                    <span class="dice-icon">🎲</span>
+                    <span class="dice-result">?</span>
+                </div>
+                <div class="actions">
+                    <button class="btn-action attack" onclick="game.playerAction('ATTACK')">⚔️ ATACAR</button>
+                    <button class="btn-action defend" onclick="game.playerAction('DEFEND')">🛡️ DEFENDER</button>
+                    <button class="btn-action heal" onclick="game.playerAction('HEAL')">💚 CURAR</button>
+                </div>
+            </div>
+
+            <div id="menu-view">
+                <h2>🎲 DICE EVOLUTION RPG</h2>
+                <p class="subtitle">Coloca dados en el tablero, lucha y evoluciona. ¡Late game: dados grandes tiran solo los 6 números más altos!</p>
+                <button class="btn-large" onclick="game.startCombat()">⚡ BUSCAR COMBATE</button>
+                <p id="message" class="hint">⚠️ Los dados rotan su orden tras cada turno. Derrota enemigos para recibir dados acordes a su poder.</p>
+            </div>
+        </header>
+
+        <section class="board-section panel">
+            <div class="board-header">
+                <h3>📋 TABLERO DE GUERRA (4x3)</h3>
+                <span class="board-hint">Huecos: <span id="board-slots-txt">4</span>/12 | Arrastra/clickea dados</span>
+            </div>
+            <div id="board" class="grid-main"></div>
+        </section>
+
+        <footer class="panel log-section">
+            <h4>📜 REGISTRO DE HAZAÑAS</h4>
+            <div id="log"></div>
+        </footer>
+    </main>
+</div>
+
+<div id="gameover-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h2>💀 DERROTA</h2>
+        <p id="gameover-msg">Has caído...</p>
+        <button class="btn-large" onclick="game.resetGame()">🔄 REINTENTAR</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

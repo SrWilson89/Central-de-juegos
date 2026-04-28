@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Arcade Personal</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --text: #c9d1d9;
+            --accent: #2f81f7;
+            --border: #30363d;
+            --success: #238636;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Pantalla de Carga Inicial */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.4s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 40px 20px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 { 
+            font-size: 2.8rem; 
+            margin: 0; 
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #58a6ff, #bc8cff);
+            
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Grid System */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        /* Game Cards */
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Preview Area */
+        .preview-box {
+            width: 100%;
+            height: 200px;
+            background: #000;
+            position: relative;
+        }
+
+        .preview-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .preview-box.loaded iframe {
+            opacity: 1;
+        }
+
+        .status-msg {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #484f58;
+            letter-spacing: 1px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        /* Info Area */
+        .game-info {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .game-title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .play-button {
+            background: var(--success);
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: transform 0.2s, filter 0.2s;
+        }
+
+        .play-button:hover {
+            filter: brightness(1.1);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="letter-spacing: 2px; font-size: 0.8rem;">CONECTANDO AL SERVIDOR ARCADE...</p>
+    </div>
+
+    <div class="container" id="main-content">
+        <header>
+            <h1>CENTRAL DE JUEGOS</h1>
+            <p style="color: #8b949e;">8 títulos disponibles • Previsualización activa</p>
+        </header>
+        
+        <div class="game-grid" id="game-grid">
+            </div>
+    </div>
+
+    <script>
+        /**
+         * CONFIGURACIÓN DE JUEGOS ACTUALIZADA
+         * El campo 'folder' debe coincidir exactamente con el nombre de tu carpeta.
+         */
+        const JUEGOS = [
+            { folder: 'bomberman' },
+            { folder: 'Dice master' },
+            { folder: 'driller' },
+            { folder: 'micro machine' },
+            { folder: 'Operation C' },
+            { folder: 'pang' },
+            { folder: 'Retro Racer' },
+            { folder: 'space invader' }
+        ];
+
+        const grid = document.getElementById('game-grid');
+
+        // Convierte "micro machine" en "Micro Machine" para la UI
+        function formatTitle(name) {
+            return name.split(/[-_ ]/)
+                       .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                       .join(' ');
+        }
+
+        function initArcade() {
+            JUEGOS.forEach(juego => {
+                const path = `./${encodeURIComponent(juego.folder)}/index.html`;
+                const displayTitle = formatTitle(juego.folder);
+                
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                
+                card.innerHTML = `
+                    <div class="preview-box">
+                        <div class="status-msg">OVERVOLTAGE: MOUSE OVER PARA PREVIEW</div>
+                        <iframe src="about:blank"></iframe>
+                    </div>
+                    <div class="game-info">
+                        <h2 class="game-title">${displayTitle}</h2>
+                        <a href="${path}" class="play-button">JUGAR</a>
+                    </div>
+                `;
+
+                const box = card.querySelector('.preview-box');
+                const iframe = card.querySelector('iframe');
+                const status = card.querySelector('.status-msg');
+
+                card.addEventListener('mouseenter', () => {
+                    if (iframe.src === "about:blank" || iframe.getAttribute('src') === "about:blank") {
+                        status.innerText = "CARGANDO ROM...";
+                        iframe.src = path;
+                        
+                        iframe.onload = () => {
+                            box.classList.add('loaded');
+                            status.style.display = 'none';
+                        };
+                    }
+                });
+
+                grid.appendChild(card);
+            });
+
+            // Retraso cosmético para el loader
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                document.getElementById('main-content').style.opacity = '1';
+                setTimeout(() => document.getElementById('loader').style.display = 'none', 400);
+            }, 1200);
+        }
+
+        document.addEventListener('DOMContentLoaded', initArcade);
+    </script>
+</body>
+</html>

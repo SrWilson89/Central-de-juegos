@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Deep Drill - Miner's Descent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="hud">
+        <div class="hud-left">
+            <div class="hud-stat">
+                <span class="hud-label">PUNTOS</span>
+                <span class="hud-value" id="score">0</span>
+            </div>
+            <div class="hud-stat">
+                <span class="hud-label">ORO</span>
+                <span class="hud-value gold" id="gold">0</span>
+            </div>
+            <div class="hud-stat">
+                <span class="hud-label">PROF.</span>
+                <span class="hud-value depth" id="depth">0m</span>
+            </div>
+        </div>
+
+        <div class="hud-center">
+            <div class="oxygen-wrap">
+                <span class="hud-label">OXÍGENO</span>
+                <div class="oxygen-bar-bg">
+                    <div class="oxygen-bar" id="oxygen-bar"></div>
+                    <span class="oxygen-text" id="oxygen-text">100%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-right">
+            <div class="hud-stat">
+                <span class="hud-label">VIDAS</span>
+                <span class="hud-value lives" id="lives">♥♥♥</span>
+            </div>
+            <div class="hud-stat">
+                <span class="hud-label">ARMA</span>
+                <span class="hud-value weapon-name" id="weapon-name">PICO</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-wrap">
+        <canvas id="gameCanvas"></canvas>
+        <div id="shop-panel">
+            <div class="shop-title">⛏ TIENDA</div>
+            <div class="shop-section">ARMAS</div>
+            <button class="shop-btn" onclick="game.buy('drill')">
+                <span class="item-icon">🔩</span>
+                <span class="item-info"><b>Taladro</b><br><small>2x velocidad</small></span>
+                <span class="item-price">80g</span>
+            </button>
+            <button class="shop-btn" onclick="game.buy('laser')">
+                <span class="item-icon">⚡</span>
+                <span class="item-info"><b>Láser</b><br><small>Rompe todo</small></span>
+                <span class="item-price">250g</span>
+            </button>
+            <button class="shop-btn" onclick="game.buy('bomb')">
+                <span class="item-icon">💣</span>
+                <span class="item-info"><b>Bomba x3</b><br><small>Área 3x3</small></span>
+                <span class="item-price">120g</span>
+            </button>
+            <div class="shop-section">OXÍGENO</div>
+            <button class="shop-btn" onclick="game.buy('oxygen_small')">
+                <span class="item-icon">🫧</span>
+                <span class="item-info"><b>Tanque S</b><br><small>+25% O₂</small></span>
+                <span class="item-price">40g</span>
+            </button>
+            <button class="shop-btn" onclick="game.buy('oxygen_large')">
+                <span class="item-icon">🛢</span>
+                <span class="item-info"><b>Tanque L</b><br><small>+75% O₂</small></span>
+                <span class="item-price">100g</span>
+            </button>
+            <button class="shop-btn" onclick="game.buy('oxygen_full')">
+                <span class="item-icon">✨</span>
+                <span class="item-info"><b>Recarga Total</b><br><small>100% O₂</small></span>
+                <span class="item-price">180g</span>
+            </button>
+            <div class="shop-section">MEJORAS</div>
+            <button class="shop-btn" onclick="game.buy('lung')">
+                <span class="item-icon">🫁</span>
+                <span class="item-info"><b>Pulmones+</b><br><small>-30% consumo</small></span>
+                <span class="item-price">200g</span>
+            </button>
+            <button class="shop-btn" onclick="game.buy('shield')">
+                <span class="item-icon">🛡</span>
+                <span class="item-info"><b>Escudo</b><br><small>+1 vida</small></span>
+                <span class="item-price">300g</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

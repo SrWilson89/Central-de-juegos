@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro Racing Pro - Edición Definitiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <!-- PANEL PRINCIPAL (TALLER) -->
+        <div id="workshop-panel" class="overlay">
+            <div class="workshop-content">
+                <h1 class="neon-text">🏁 TALLER PRO 🏁</h1>
+                <div class="money-tag">💰 $<span id="money-display">800</span></div>
+                <div id="daily-reward-info" class="daily-reward"></div>
+
+                <!-- Pestañas -->
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="upgrades">MEJORAS</button>
+                    <button class="tab-btn" data-tab="customize">PERSONALIZAR</button>
+                    <button class="tab-btn" data-tab="shop">TIENDA</button>
+                    <button class="tab-btn" data-tab="stats">ESTADÍSTICAS</button>
+                </div>
+
+                <!-- Pestaña MEJORAS -->
+                <div id="tab-upgrades" class="tab-content active">
+                    <div class="upgrade-grid">
+                        <div class="upgrade-card">
+                            <span>🏎️ MOTOR (vel.max)</span>
+                            <div class="pips" id="pips-engine"></div>
+                            <button id="btn-engine" class="upgrade-btn" onclick="buyUpgrade('engine')">MEJORAR</button>
+                        </div>
+                        <div class="upgrade-card">
+                            <span>🛞 RUEDAS (manejo)</span>
+                            <div class="pips" id="pips-tires"></div>
+                            <button id="btn-tires" class="upgrade-btn" onclick="buyUpgrade('tires')">MEJORAR</button>
+                        </div>
+                        <div class="upgrade-card">
+                            <span>💨 NITRO (potencia)</span>
+                            <div class="pips" id="pips-nitro"></div>
+                            <button id="btn-nitro" class="upgrade-btn" onclick="buyUpgrade('nitro')">MEJORAR</button>
+                        </div>
+                        <div class="upgrade-card">
+                            <span>🔧 CHASIS (aceleración)</span>
+                            <div class="pips" id="pips-chassis"></div>
+                            <button id="btn-chassis" class="upgrade-btn" onclick="buyUpgrade('chassis')">MEJORAR</button>
+                        </div>
+                    </div>
+                    <button class="invest-btn" onclick="investWorkshop()">🏭 INVERTIR EN TALLER ($1000) - COSTES -10%</button>
+                </div>
+
+                <!-- Pestaña PERSONALIZAR -->
+                <div id="tab-customize" class="tab-content">
+                    <div class="customize-section">
+                        <h3>🎨 Color del coche</h3>
+                        <div id="color-palette" class="color-palette"></div>
+                        <h3>🎭 Vinilo</h3>
+                        <div class="vinyl-buttons">
+                            <button onclick="setVinyl('none')">Liso</button>
+                            <button onclick="setVinyl('stripes')">Rayas</button>
+                            <button onclick="setVinyl('flames')">Llamas</button>
+                            <button onclick="setVinyl('grid')">Cuadrícula</button>
+                        </div>
+                        <h3>📝 Matrícula</h3>
+                        <input type="text" id="license-plate" maxlength="8" placeholder="TEXTO">
+                        <button onclick="updateLicensePlate()">Guardar</button>
+                    </div>
+                </div>
+
+                <!-- Pestaña TIENDA -->
+                <div id="tab-shop" class="tab-content">
+                    <div class="shop-grid">
+                        <div class="shop-item">
+                            <span>💉 Inyector Nitro (duración: +30%)</span>
+                            <button id="btn-nitro_duration" class="shop-btn">COMPRAR</button>
+                        </div>
+                        <div class="shop-item">
+                            <span>🌧️ Neumáticos de lluvia (agarre lluvia +20%)</span>
+                            <button id="btn-rain_tires" class="shop-btn">COMPRAR</button>
+                        </div>
+                        <div class="shop-item">
+                            <span>⛽ Depósito grande (combustible +50%)</span>
+                            <button id="btn-fuel_tank" class="shop-btn">COMPRAR</button>
+                        </div>
+                        <div class="shop-item">
+                            <span>🛡️ Asistente de conducción</span>
+                            <button id="assist-btn" class="shop-btn">COMPRAR ($150)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña ESTADÍSTICAS -->
+                <div id="tab-stats" class="tab-content">
+                    <p>🏆 Victorias totales: <span id="total-wins">0</span></p>
+                    <p>🔥 Racha actual: <span id="current-streak">0</span></p>
+                    <p>⭐ Logros:</p>
+                    <ul id="achievements-list"></ul>
+                    <p>🏅 Récords por pista:</p>
+                    <ul id="track-records-list"></ul>
+                </div>
+
+                <!-- Guardar / Cargar -->
+                <div class="save-load-bar">
+                    <button class="save-btn" onclick="manualSave()">💾 GUARDAR</button>
+                    <button class="load-btn" onclick="manualLoad()">📂 CARGAR</button>
+                    <button class="reset-btn" onclick="resetGame()">🗑️ REINICIAR</button>
+                    <span id="save-status" class="save-status"></span>
+                </div>
+
+                <!-- Opciones de carrera -->
+                <div class="race-options">
+                    <select id="track-select">
+                        <option value="oval">Óvalo (normal)</option>
+                        <option value="curvy">Curvas cerradas</option>
+                        <option value="long">Recta larga</option>
+                    </select>
+                    <select id="difficulty-select">
+                        <option value="easy">Fácil</option>
+                        <option value="medium" selected>Media</option>
+                        <option value="hard">Difícil</option>
+                    </select>
+                    <select id="weather-select">
+                        <option value="sunny">Soleado</option>
+                        <option value="rain">Lluvia</option>
+                        <option value="night">Noche</option>
+                    </select>
+                    <select id="mode-select">
+                        <option value="race">Carrera normal</option>
+                        <option value="timeattack">Contrarreloj</option>
+                        <option value="championship">Campeonato (5 carreras)</option>
+                    </select>
+                    <button class="start-btn" onclick="startRaceWrapper()">¡INICIAR CARRERA!</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INTERFAZ DE CARRERA -->
+        <div id="race-ui" class="hidden">
+            <div class="hud-item">📊 VUELTA: <span id="lap-display">1</span>/3</div>
+            <div class="hud-item">⏱️ Mejor vuelta: <span id="best-lap-time">0.00</span>s</div>
+            <div class="hud-item">🏁 Posición: <span id="position-display">1</span>/<span id="total-racers">4</span></div>
+            <div class="hud-item nitro-hud">
+                💨 NITRO
+                <div class="nitro-bar-container"><div id="nitro-bar"></div></div>
+            </div>
+            <div class="hud-item fuel-hud" id="fuel-hud" style="display:none">
+                ⛽ COMBUSTIBLE
+                <div class="fuel-bar-container"><div id="fuel-bar"></div></div>
+            </div>
+            <div class="hud-item weather-hud" id="weather-icon">☀️</div>
+        </div>
+
+        <!-- TUTORIAL (primera vez) -->
+        <div id="tutorial-overlay" class="overlay hidden">
+            <div class="tutorial-content">
+                <h2>🎮 TUTORIAL</h2>
+                <p>🔼 W/↑ = Acelerar &nbsp;&nbsp; 🔽 S/↓ = Frenar</p>
+                <p>◀ A/← = Girar izq &nbsp;&nbsp; ▶ D/→ = Girar dcha</p>
+                <p>␣ ESPACIO = Nitro</p>
+                <p>✨ Mejora tu coche y gana carreras</p>
+                <button onclick="closeTutorial()">¡ENTENDIDO!</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
